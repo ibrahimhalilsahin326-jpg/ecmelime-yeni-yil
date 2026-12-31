@@ -1,53 +1,73 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ecmelim ❤️</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>Ecmelim'e ❤️</title>
 <style>
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(135deg,#ff758c,#ffb6c1);
-  font-family: Arial, sans-serif;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: white;
-}
-.box { padding: 30px; }
-h1 { font-size: 38px; }
-p { font-size: 20px; line-height: 1.7; }
-button {
-  background: white;
-  color: #ff4f75;
-  border: none;
-  border-radius: 25px;
-  padding: 15px 25px;
-  font-size: 18px;
-}
-.heart { font-size: 55px; }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:#61283f;
+    background:radial-gradient(circle at 15% 15%,#ffe3ec 0 12%,transparent 32%),
+    radial-gradient(circle at 85% 20%,#f5dfff 0 10%,transparent 30%),
+    linear-gradient(145deg,#fff8f5,#ffeaf1 55%,#f8eaff);overflow-x:hidden}
+  .wrap{min-height:100vh;display:grid;place-items:center;padding:28px 16px;position:relative}
+  .card{width:min(100%,560px);text-align:center;padding:34px 25px 30px;border:1px solid #ffffffc9;
+    border-radius:28px;background:#ffffffb8;box-shadow:0 18px 55px #a94e7130;backdrop-filter:blur(8px);position:relative;z-index:1}
+  .eyebrow{font:600 12px/1.4 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#b45a7b}
+  h1{font-size:clamp(42px,11vw,68px);line-height:1;margin:16px 0 10px;color:#a83f68}
+  .subtitle{font-size:19px;line-height:1.55;margin:0 auto 22px;max-width:420px}
+  .heart{font-size:34px;display:block;animation:pulse 1.5s infinite}
+  button{border:0;border-radius:999px;padding:15px 24px;background:linear-gradient(120deg,#d95f88,#a84f9b);
+    color:white;font-size:16px;font-weight:700;box-shadow:0 8px 22px #a84f9b40;cursor:pointer}
+  button:focus-visible{outline:3px solid #6c2e58;outline-offset:4px}
+  .letter{display:none;text-align:left;margin:24px 0 0;padding:22px 20px;border-radius:20px;background:#fff8fb;
+    border:1px solid #f4cbd9;font-size:18px;line-height:1.75;animation:rise .6s ease}
+  .letter.show{display:block}
+  .signature{text-align:right;color:#ad4e76;font-weight:bold;font-style:italic;margin-top:14px}
+  .footer{font:13px Arial,sans-serif;color:#9c6a7d;margin-top:24px}
+  .floating{position:fixed;bottom:-30px;z-index:0;pointer-events:none;animation:floatUp linear forwards;opacity:.7}
+  @keyframes pulse{50%{transform:scale(1.18)}}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="box">
-<div class="heart">❤️</div>
-<h1>İyi ki varsın Ecmelim!</h1>
-<p>
-Yeni bir yıla girerken tek dileğim,<br>
-her yeni yıla seninle girmek.<br>
-Gülüşün hiç solmasın,<br>
-mutluluğun hiç bitmesin.<br>
-<br>
-Sen benim en güzel tesadüfümsün.<br>
-Seni çok seviyorum Ecmelim. ❤️
-</p>
-<h2>Nice güzel yıllarımıza! 💕</h2>
-<button onclick="alert('Seni çok seviyorum Ecmelim! ❤️')">
-Bana tıkla ❤️
-</button>
-</div>
+<main class="wrap">
+  <section class="card" aria-label="Ecmelim için yeni yıl mesajı">
+    <span class="heart" aria-hidden="true">❤️</span>
+    <div class="eyebrow">Yeni yılın en güzel hediyesine</div>
+    <h1>Ecmelim</h1>
+    <p class="subtitle">Yeni bir yıla girerken, kalbimdeki en güzel dileğin yine sen olduğunu bilmeni istedim…</p>
+    <button id="open" type="button" aria-expanded="false">Sana küçük bir sürprizim var 💌</button>
+    <article class="letter" id="letter">
+      <p>Canım Ecmelim,</p>
+      <p>Bir yılı daha geride bırakırken dileğim çok basit: Yeni yılda da yüzün hep gülsün, kalbin hiç kırılmasın. Güzel günlerinde de zor anlarında da yanında olmayı, seninle yeni anılar biriktirmeyi istiyorum.</p>
+      <p>Takvim değişse de sana olan sevgim her gün yeniden büyüsün. 2027 bize huzur, mutluluk, bol kahkaha ve birlikte yaşayacağımız tarifsiz güzellikler getirsin.</p>
+      <p>İyi ki varsın, iyi ki hayatımdasın. Yeni yılın kutlu olsun, Ecmelim. ❤️</p>
+      <p class="signature">Seni çok seven…</p>
+    </article>
+    <div class="footer">31.12.2026 · Bir dilek, bin güzel anı ✨</div>
+  </section>
+</main>
+<script>
+const button=document.getElementById('open');
+const letter=document.getElementById('letter');
+button.addEventListener('click',()=>{
+  const shown=letter.classList.toggle('show');
+  button.setAttribute('aria-expanded',String(shown));
+  button.textContent=shown?'Mektubunu tekrar oku 💗':'Sana küçük bir sürprizim var 💌';
+  if(shown) for(let i=0;i<18;i++) heart();
+});
+function heart(){
+  const el=document.createElement('span');el.className='floating';
+  el.textContent=['❤','💗','💕','✨'][Math.floor(Math.random()*4)];
+  el.style.left=(Math.random()*100)+'vw';el.style.fontSize=(16+Math.random()*20)+'px';
+  el.style.animationDuration=(4+Math.random()*4)+'s';document.body.appendChild(el);
+  setTimeout(()=>el.remove(),8500);
+}
+setInterval(heart,1100);
+</script>
 </body>
 </html>
